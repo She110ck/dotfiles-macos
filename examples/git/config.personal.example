@@ -1,0 +1,6 @@
+# Copy to ~/.config/git/config.personal (gitignored).
+# Loaded only for repositories under ~/personal/
+[user]
+    name = Your Name
+    email = you@personal.example
+    signingkey = /path/to/personal-signing-key.pub

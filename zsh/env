@@ -1,2 +1,7 @@
 # Sourced from .zshrc
 export GIT_CONFIG_GLOBAL="${XDG_CONFIG_HOME:-$HOME/.config}/git/config"
+
+# Completion dump (default would land in ZDOTDIR / dotfiles repo)
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+[[ -d "${XDG_CACHE_HOME}/zsh" ]] || mkdir -p "${XDG_CACHE_HOME}/zsh"
+export ZSH_COMPDUMP="${XDG_CACHE_HOME}/zsh/zcompdump-${${(%):-%m}:-localhost}-${ZSH_VERSION}"

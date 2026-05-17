@@ -1,13 +1,5 @@
-[user]
-    name = Your Name
-    email = you@example.com
-    signingkey = /path/to/your/signing-key.pub
-[gpg]
-    format = ssh
-[commit]
-    gpgsign = true
-[tag]
-    gpgSign = true
-[gpg "ssh"]
-    program = ssh-keygen
-    allowedSignersFile = ~/.ssh/allowed_signers
+# Copy to ~/.config/git/config.local (gitignored).
+[includeIf "gitdir:~/work/"]
+    path = config.work
+[includeIf "gitdir:~/personal/"]
+    path = config.personal

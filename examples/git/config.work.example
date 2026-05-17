@@ -1,0 +1,14 @@
+# Copy to ~/.config/git/config.work (gitignored).
+[user]
+    name = Your Name
+    email = you@work.example.com
+    signingkey = /path/to/work-signing-key.pub
+[gpg]
+    format = ssh
+[commit]
+    gpgsign = true
+[tag]
+    gpgSign = true
+[gpg "ssh"]
+    program = ssh-keygen
+    allowedSignersFile = ~/.ssh/allowed_signers

@@ -26,11 +26,14 @@ Before `install.sh`, merge your existing `~/.config` into the clone if needed.
 
 - `~/.zshenv` — sets `ZDOTDIR` and `GIT_CONFIG_GLOBAL`
 - Copy [`examples/git/config.local.example`](examples/git/config.local.example) to `git/config.local`
+- Copy [`examples/git/config.work.example`](examples/git/config.work.example) to `git/config.work`
+- Copy [`examples/git/config.personal.example`](examples/git/config.personal.example) to `git/config.personal`
 
 ## Git config
 
-- Committed: [`git/config`](git/config) (shared defaults + include)
-- Local (ignored): `git/config.local` (name, email, signing key)
+- Committed: [`git/config`](git/config) — only `push.autoSetupRemote` and `include config.local`
+- Local (ignored): [`git/config.local`](git/config.local) — `includeIf` rules for work and personal trees
+- Local (ignored): `git/config.work`, `git/config.personal` — identities per directory tree
 
 ## Doom Emacs
 

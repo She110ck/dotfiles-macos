@@ -16,3 +16,6 @@ fi
 
 ln -sfn "${DOTFILES}" "${CONFIG_HOME}"
 echo "linked ${CONFIG_HOME} -> ${DOTFILES}"
+
+ln -sf "${CONFIG_HOME}/zsh/.zshenv" "${HOME}/.zshenv"
+echo "linked ${HOME}/.zshenv -> ${CONFIG_HOME}/zsh/.zshenv"

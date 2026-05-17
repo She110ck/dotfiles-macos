@@ -1,91 +1,192 @@
-# This is a demo config to showcase some of the most important commands.
-# It is meant to be changed and configured, as it is intentionally kept sparse.
-# For a (much) more advanced configuration example see my dotfiles:
-# https://github.com/FelixKratz/dotfiles
+#!/usr/bin/env bash
 
+# =========================================================
+# Person of Interest SketchyBar
+# Modes: machine | samaritan
+# =========================================================
+
+CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
 PLUGIN_DIR="$CONFIG_DIR/plugins"
+THEME_DIR="$CONFIG_DIR/themes"
 
-##### Bar Appearance #####
-# Configuring the general appearance of the bar.
-# These are only some of the options available. For all options see:
-# https://felixkratz.github.io/SketchyBar/config/bar
-# If you are looking for other colors, see the color picker:
-# https://felixkratz.github.io/SketchyBar/config/tricks#color-picker
+# Change this to "samaritan" or launch with:
+#   POI_SKETCHYBAR_THEME=samaritan sketchybar --reload
+THEME="${POI_SKETCHYBAR_THEME:-machine}"
 
-sketchybar --bar topmost=on  position=top height=30 blur_radius=30 color=0x40000000
+if [ -f "$THEME_DIR/$THEME.sh" ]; then
+  source "$THEME_DIR/$THEME.sh"
+else
+  source "$THEME_DIR/machine.sh"
+fi
 
-##### Changing Defaults #####
-# We now change some default values, which are applied to all further items.
-# For a full list of all available item properties see:
-# https://felixkratz.github.io/SketchyBar/config/items
+# Persist the chosen theme for plugin scripts.
+printf "%s\n" "$THEME" > "$CONFIG_DIR/current_theme"
 
-default=(
-  padding_left=5
-  padding_right=5
-  icon.font="Hack Nerd Font:Bold:17.0"
-  label.font="Hack Nerd Font:Bold:14.0"
-  icon.color=0xffffffff
-  label.color=0xffffffff
-  icon.padding_left=4
-  icon.padding_right=4
-  label.padding_left=4
-  label.padding_right=4
-)
-sketchybar --default "${default[@]}"
+# If your installed font name differs, change it here.
+FONT="MesloLGM Nerd Font"
+ICON_FONT="MesloLGM Nerd Font"
 
-##### Adding Mission Control Space Indicators #####
-# Let's add some mission control spaces:
-# https://felixkratz.github.io/SketchyBar/config/components#space----associate-mission-control-spaces-with-an-item
-# to indicate active and available mission control spaces.
+# ---------- Bar ----------
+sketchybar --bar \
+  topmost=window \
+  position=top \
+  height=33 \
+  margin=0 \
+  y_offset=0 \
+  corner_radius=4 \
+  padding_left=4 \
+  padding_right=1 \
+  color="$BAR_BG" \
+  border_color="$BAR_BORDER" \
+  border_width=0 \
+  blur_radius=22 \
+  sticky=on \
+  topmost=window \
+  shadow=off
 
-SPACE_ICONS=("1" "2" "3" "4" "5" "6" "7" "8" "9" "10")
-for i in "${!SPACE_ICONS[@]}"
-do
-  sid="$(($i+1))"
-  space=(
-    space="$sid"
-    icon="${SPACE_ICONS[i]}"
-    icon.padding_left=7
-    icon.padding_right=7
-    background.color=0x40ffffff
-    background.corner_radius=5
-    background.height=25
-    label.drawing=off
-    script="$PLUGIN_DIR/space.sh"
-    click_script="yabai -m space --focus $sid"
-  )
-  sketchybar --add space space."$sid" left --set space."$sid" "${space[@]}"
+# ---------- Defaults ----------
+sketchybar --default \
+  updates=when_shown \
+  padding_left=4 \
+  padding_right=4 \
+  icon.font="$ICON_FONT:Bold:15.0" \
+  icon.color="$PRIMARY" \
+  icon.padding_left=8 \
+  icon.padding_right=5 \
+  label.font="$FONT:Regular:13.0" \
+  label.color="$FG" \
+  label.padding_left=2 \
+  label.padding_right=8 \
+  background.drawing=on \
+  background.color="$ITEM_BG" \
+  background.border_color="$ITEM_BORDER" \
+  background.border_width=1 \
+  background.corner_radius=4 \
+  background.height=26
+
+# ---------- Left: mode marker ----------
+if [ "$POI_THEME" = "samaritan" ]; then
+  MODE_ICON="▲"
+  MODE_LABEL="SAMARITAN"
+else
+  MODE_ICON="▓"
+  MODE_LABEL="WIRE"
+  # MODE_LABEL="MACHINE"
+fi
+
+sketchybar --add item poi.mode left \
+  --set poi.mode \
+    icon="$MODE_ICON" \
+    icon.color="$ACTIVE_FG" \
+    label="$MODE_LABEL" \
+    label.color="$ACTIVE_FG" \
+    background.color="$ACTIVE_BG" \
+    background.border_color="$ACTIVE_BG" \
+    padding_left=0 \
+    padding_right=6
+
+# ---------- Spaces ----------
+# Mission Control space indicators. Click scripts are intentionally not bound
+# to yabai/aerospace, so the config stays dependency-light.
+SPACE_ICONS=("1" "2" "3" "4" "5" "6" "7" "8" "9")
+
+for i in "${!SPACE_ICONS[@]}"; do
+  sid=$((i + 1))
+  sketchybar --add space space.$sid left \
+    --set space.$sid \
+      space="$sid" \
+      icon="${SPACE_ICONS[i]}" \
+      icon.font="$FONT:Bold:13.0" \
+      icon.padding_left=9 \
+      icon.padding_right=9 \
+      label.drawing=off \
+      background.height=24 \
+      background.corner_radius=4 \
+      background.color="$ITEM_BG" \
+      background.border_color="$ITEM_BORDER" \
+      click_script="/opt/homebrew/bin/yabai -m space --focus $sid" \
+      script="$PLUGIN_DIR/space.sh"
 done
 
-##### Adding Left Items #####
-# We add some regular items to the left side of the bar, where
-# only the properties deviating from the current defaults need to be set
+# ---------- Front app ----------
+sketchybar --add item front_app left \
+  --set front_app \
+    icon="" \
+    icon.background.image.scale=0.75 \
+    label.max_chars=48 \
+    update_freq=2 \
+    script="$PLUGIN_DIR/front_app.sh" \
+  --subscribe front_app front_app_switched space_change
 
-sketchybar --add item chevron left \
-           --set chevron icon= label.drawing=off \
-           --add item front_app left \
-           --set front_app icon.drawing=off script="$PLUGIN_DIR/front_app.sh" \
-           --subscribe front_app front_app_switched
 
-##### Adding Right Items #####
-# In the same way as the left items we can add items to the right side.
-# Additional position (e.g. center) are available, see:
-# https://felixkratz.github.io/SketchyBar/config/items#adding-items-to-sketchybar
+# ---------- Right: system widgets ----------
 
-# Some items refresh on a fixed cycle, e.g. the clock runs its script once
-# every 10s. Other items respond to events they subscribe to, e.g. the
-# volume.sh script is only executed once an actual change in system audio
-# volume is registered. More info about the event system can be found here:
-# https://felixkratz.github.io/SketchyBar/config/events
+sketchybar --add item mic right \
+  --set mic \
+    icon="󰍬" \
+    icon.color="$MUTED" \
+    label.drawing=on \
+    label.padding_left=12 \
+    label.padding_right=2 \
+    drawing=on \
+    update_freq=3 \
+    script="$PLUGIN_DIR/mic.sh"
+
+sketchybar --add event wifi_change
+
+sketchybar --add item wifi right \
+  --set wifi \
+    icon="󰖩" \
+    icon.color="$SECONDARY" \
+    label="--" \
+    update_freq=30 \
+    script="$PLUGIN_DIR/wifi.sh" \
+    click_script="open 'x-apple.systempreferences:com.apple.wifi-settings-extension'" \
+  --subscribe wifi wifi_change system_woke
+
+sketchybar --add item volume right \
+  --set volume \
+    icon="󰕾" \
+    icon.color="$PRIMARY" \
+    label="--" \
+    script="$PLUGIN_DIR/volume.sh" \
+  --subscribe volume volume_change
+
+sketchybar --add item battery right \
+  --set battery \
+    icon="󰁹" \
+    icon.color="$SUCCESS" \
+    label="--" \
+    update_freq=60 \
+    script="$PLUGIN_DIR/battery.sh" \
+  --subscribe battery system_woke power_source_change
 
 sketchybar --add item clock right \
-           --set clock update_freq=10 icon=  script="$PLUGIN_DIR/clock.sh" \
-           --add item volume right \
-           --set volume script="$PLUGIN_DIR/volume.sh" \
-           --subscribe volume volume_change \
-           --add item battery right \
-           --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh" \
-           --subscribe battery system_woke power_source_change
+  --set clock \
+    icon="󰥔" \
+    icon.color="$PRIMARY" \
+    label="--" \
+    update_freq=10 \
+    script="$PLUGIN_DIR/clock.sh"
 
-##### Force all scripts to run the first time (never do this in a script) #####
+sketchybar --add item tailscale right \
+  --set tailscale \
+    icon="󰞀" \
+    icon.color="$MUTED" \
+    label="down" \
+    label.color="$MUTED" \
+    update_freq=10 \
+    script="$PLUGIN_DIR/tailscale.sh" \
+    click_script="open -a Tailscale"
+
+sketchybar --add item bluetooth right \
+  --set bluetooth \
+    icon="󰂯" \
+    icon.color="$MUTED" \
+    label.drawing=off \
+    update_freq=10 \
+    script="$PLUGIN_DIR/bluetooth.sh" \
+    click_script="open 'x-apple.systempreferences:com.apple.BluetoothSettings'"
+
+# ---------- Initial refresh ----------
 sketchybar --update
