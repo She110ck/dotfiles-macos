@@ -1,0 +1,11 @@
+
+[aws]
+format = 'on [$symbol($profile )]($style)'
+
+
+[terraform]
+disabled = true
+
+[kubernetes]
+disabled = false
+detect_files = ['k8s']

@@ -1,0 +1,8 @@
+background-opacity = 0.90
+background-blur = 10
+
+font-size = 14
+font-family = Hack
+
+macos-option-as-alt = true
+# command = "bash -lc nu"

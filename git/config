@@ -1,0 +1,4 @@
+[push]
+    autoSetupRemote = true
+[include]
+    path = config.local

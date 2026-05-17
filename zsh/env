@@ -1,0 +1,2 @@
+# Sourced from .zshrc
+export GIT_CONFIG_GLOBAL="${XDG_CONFIG_HOME:-$HOME/.config}/git/config"

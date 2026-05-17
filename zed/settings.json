@@ -1,0 +1,64 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "debugger": {
+    "dock": "bottom"
+  },
+  "agent": {
+    "sidebar_side": "right",
+    "flexible": true,
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "context_servers": {
+    "datadog-mcp": {
+      "enabled": true,
+      "remote": false,
+      "settings": {
+        "site": "EU1"
+      }
+    }
+  },
+  "agent_servers": {
+    "pi-acp": {
+      "type": "registry"
+    },
+    "cursor": {
+      "type": "registry"
+    },
+    "codex-acp": {
+      "type": "registry"
+    },
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "icon_theme": "Colored Zed Icons Theme Dark",
+  "base_keymap": "Cursor",
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "dark",
+    "light": "Ayu Light",
+    "dark": "Ayu Dark",
+  },
+}

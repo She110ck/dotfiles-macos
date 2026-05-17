@@ -1,0 +1,13 @@
+raycast/
+tfenv/
+emacs/
+doom/
+zed/prompts/
+karabiner/automatic_backups/
+htop/htop_history
+iterm2/
+op/
+tigervnc/default.tigervnc
+git/config.local
+.DS_Store
+*.bak
