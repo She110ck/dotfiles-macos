@@ -183,6 +183,20 @@ sketchybar --add item clock right \
     update_freq=10 \
     script="$PLUGIN_DIR/clock.sh"
 
+sketchybar --add event keyboard_layout_change com.apple.Carbon.TISNotifySelectedKeyboardInputSourceChanged
+
+sketchybar --add item keyboard_layout right \
+  --set keyboard_layout \
+    icon="󰌌" \
+    icon.color="$SECONDARY" \
+    label="--" \
+    label.color="$FG" \
+    width=dynamic \
+    padding_left=6 \
+    padding_right=6 \
+    script="$PLUGIN_DIR/keyboard_layout.sh" \
+  --subscribe keyboard_layout keyboard_layout_change
+
 sketchybar --add item tailscale right \
   --set tailscale \
     icon="󰞀" \
