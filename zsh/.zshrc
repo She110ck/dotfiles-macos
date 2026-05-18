@@ -108,6 +108,9 @@ alias gs="git status"
 
 # Added by LM Studio CLI tool (lms)
 export PATH="$PATH:/Users/hh/.lmstudio/bin"
-# export PATH="$PATH:$HOME/.config/emacs/bin"  # enable after Doom reinstall
 
 export PATH="/opt/homebrew/opt/make/libexec/gnubin:$PATH"
+
+export EDITOR="nvim"
+export VISUAL="nvim"
+export K9S_CONFIG_DIR="/Users/hh/dotfiles-macos/k9s"

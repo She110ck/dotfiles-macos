@@ -108,15 +108,29 @@ for i in "${!SPACE_ICONS[@]}"; do
       script="$PLUGIN_DIR/space.sh"
 done
 
-# ---------- Front app ----------
-sketchybar --add item front_app left \
-  --set front_app \
-    icon="" \
-    icon.background.image.scale=0.75 \
-    label.max_chars=48 \
+# ---------- Current space apps ----------
+sketchybar --add item front_app.controller left \
+  --set front_app.controller \
+    drawing=on \
+    updates=on \
+    icon.drawing=off \
+    label.drawing=off \
+    background.drawing=off \
+    padding_left=0 \
+    padding_right=0 \
     update_freq=2 \
     script="$PLUGIN_DIR/front_app.sh" \
-  --subscribe front_app front_app_switched space_change
+  --subscribe front_app.controller front_app_switched space_change
+
+for slot in 1 2 3 4 5 6; do
+  sketchybar --add item front_app.$slot left \
+    --set front_app.$slot \
+      icon="" \
+      icon.background.image.scale=0.75 \
+      label.max_chars=18 \
+      width=0 \
+      drawing=on
+done
 
 
 # ---------- Right: system widgets ----------

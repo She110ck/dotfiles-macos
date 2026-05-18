@@ -33,15 +33,36 @@ yabai -m config                                 \
     split_ratio                  0.50           \
     split_type                   auto           \
     auto_balance                 off            \
-    top_padding                  12             \
-    bottom_padding               12             \
-    left_padding                 12             \
-    right_padding                12             \
-    window_gap                   06             \
+    top_padding                  4              \
+    bottom_padding               4              \
+    left_padding                 4              \
+    right_padding                4              \
+    window_gap                   4              \
     layout                       bsp            \
     mouse_modifier               fn             \
     mouse_action1                move           \
     mouse_action2                resize         \
-    mouse_drop_action            swap
+    mouse_drop_action            swap           \
+    || exit 1
+
+# Keep app-specific rules idempotent across config reloads.
+yabai -m rule --remove system-settings >/dev/null 2>&1
+yabai -m rule --remove calculator >/dev/null 2>&1
+yabai -m rule --remove karabiner-elements >/dev/null 2>&1
+yabai -m rule --remove app-store >/dev/null 2>&1
+yabai -m rule --remove calendar >/dev/null 2>&1
+yabai -m rule --remove finder >/dev/null 2>&1
+yabai -m rule --remove dbeaver >/dev/null 2>&1
+yabai -m rule --remove discord >/dev/null 2>&1
+
+# Float utility and chat apps.
+yabai -m rule --add label=system-settings app="^System Settings$" manage=off
+yabai -m rule --add label=calculator app="^Calculator$" manage=off
+yabai -m rule --add label=karabiner-elements app="^Karabiner-Elements?$" manage=off
+yabai -m rule --add label=app-store app="^App Store$" manage=off
+yabai -m rule --add label=calendar app="^Calendar$" manage=off
+yabai -m rule --add label=finder app="^Finder$" manage=off
+yabai -m rule --add label=dbeaver app="^DBeaver$" manage=off
+yabai -m rule --add label=discord app="^Discord$" manage=off
 
 echo "yabai configuration loaded.."

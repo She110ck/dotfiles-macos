@@ -16,7 +16,8 @@ export WHITE=0xffffffff
 
 export ACCENT=0xffffd84a
 export ACCENT_2=0xffffe873
-export CYAN=0xff70d6ff
+export CYAN=0xff1e8fff
+export CYAN_2=0xff4db6ff
 export BLUE=0xff2e9afe
 export GREEN=0xff36c26b
 export RED=0xffff3b30

@@ -1,0 +1,62 @@
+k9s:
+  body:
+    fgColor: '#d8dee9'
+    bgColor: '#070b0f'
+    logoColor: '#ffd84a'
+  info:
+    fgColor: '#c8d6e2'
+    sectionColor: '#1e8fff'
+  help:
+    fgColor: '#d8dee9'
+    bgColor: '#070b0f'
+    keyColor: '#ffd84a'
+    numKeyColor: '#1e8fff'
+    sectionColor: '#7d8790'
+  frame:
+    border:
+      fgColor: '#1a2028'
+      focusColor: '#ffd84a'
+    menu:
+      fgColor: '#d8dee9'
+      fgStyle: dim
+      keyColor: '#ffd84a'
+      numKeyColor: '#1e8fff'
+    crumbs:
+      fgColor: '#05080b'
+      bgColor: '#ffd84a'
+      activeColor: '#1e8fff'
+    status:
+      newColor: '#d8dee9'
+      modifyColor: '#1e8fff'
+      addColor: '#4db6ff'
+      errorColor: '#ff3b30'
+      highlightColor: '#ffd84a'
+      killColor: '#d85f8f'
+      completedColor: '#7d8790'
+    title:
+      fgColor: '#ffd84a'
+      bgColor: '#070b0f'
+      highlightColor: '#1e8fff'
+      counterColor: '#4db6ff'
+      filterColor: '#7d8790'
+  views:
+    table:
+      fgColor: '#d8dee9'
+      bgColor: '#070b0f'
+      cursorColor: '#151b22'
+      header:
+        fgColor: '#ffd84a'
+        bgColor: '#070b0f'
+        sorterColor: '#1e8fff'
+    yaml:
+      keyColor: '#ffd84a'
+      colonColor: '#7d8790'
+      valueColor: '#d8dee9'
+    logs:
+      fgColor: '#c8d6e2'
+      bgColor: '#070b0f'
+      indicator:
+        fgColor: '#1e8fff'
+        bgColor: '#070b0f'
+        toggleOnColor: '#36c26b'
+        toggleOffColor: '#7d8790'

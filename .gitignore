@@ -15,3 +15,8 @@ zsh/.zcompdump*
 zsh/.zsh_history
 .DS_Store
 *.bak
+
+k9s/benchmarks/
+k9s/screen-dumps/
+k9s/k9s.log
+k9s/clusters/
